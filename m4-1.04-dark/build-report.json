@@ -1,0 +1,36 @@
+{
+  "codesign": "ad-hoc",
+  "python_usb_entitlements": "com.apple.security.device.usb",
+  "version": "1.04",
+  "platform": "macOS",
+  "mac_build_id": "1.04-mac-20261228-r1",
+  "agent_build_id": "1.04-agent-20261223-r1",
+  "product": "dist/M4相机工具.app/Contents/Resources/M4Tool",
+  "app_bundle": "dist/M4相机工具.app",
+  "command_launcher": "dist/M4相机工具.command",
+  "python_runtime": "dist/M4相机工具.app/Contents/Resources/Python/bin/python3",
+  "manifest_files": 496,
+  "pinned_remote_files": {
+    "vendor/sony_pmca/pmca/usb/constants.py": "345f0184fe0127b61cd8ef6f861c513e43468b6f8f926304eda960450870a912",
+    "vendor/sony_pmca/pmca/usb/crypto.py": "4cae5195d85d20142f674c7073c7c5ae34c10b39fb834a6851f0b77fc55236b5"
+  },
+  "patches": {
+    "patched_files": 12,
+    "patches": 36
+  },
+  "check": {
+    "version": "1.04",
+    "integrity": true,
+    "device_operations": 0,
+    "platform": "macOS",
+    "mac_build_id": "1.04-mac-20261228-r1",
+    "capability": {
+      "system": "Darwin",
+      "architecture": "arm64",
+      "supported": true,
+      "code": "SUPPORTED",
+      "message": "macOS arm64/x86_64",
+      "build_id": "1.04-mac-20261228-r1"
+    }
+  }
+}

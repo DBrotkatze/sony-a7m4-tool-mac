@@ -1,0 +1,8 @@
+# Build outputs (54 MB self-contained .app; rebuild with build_mac.py)
+dist/
+dist.previous-*/
+m4-cache/
+state/
+__pycache__/
+*.pyc
+.DS_Store

@@ -16,6 +16,20 @@
 >
 > 压缩包不含运行环境（Python 解释器软链到本机路径，打包给别人无法使用），由 `install.command` 在你自己的 Mac 上自动重建，因此任何 Apple Silicon Mac 都能用。
 
+> ## 🆕 新版：1.04 深色主题自包含版（推荐新用户先用这个）
+>
+> 与上面的 1.03 移植版并列，仓库里新增了一套**完全独立**的 1.04 自包含版，全部内容在 [`m4-1.04-dark/`](m4-1.04-dark/)：
+>
+> - **📦 直接下载**：[M4-Camera-Tool-Mac-1.04-dark.zip](https://github.com/Sumu559/sony-a7m4-tool-mac/raw/main/m4-1.04-dark/M4-Camera-Tool-Mac-1.04-dark.zip)（约 19 MB）。解压后双击 `dist/M4相机工具.command`（或 `M4相机工具.app`）即可，**不用装 Python、不用编译、不用运行 install.command**。
+> - **🎨 界面**：深蓝灰 + 琥珀金深色主题（深蓝黑底 `#14171e`、金黄强调 `#fbbf2b`、暗金主按钮 `#c18300`），详见 [`m4-1.04-dark/README.md`](m4-1.04-dark/README.md) 的「界面主题」。
+> - **🔑 免 sudo 启动**：GUI 以普通用户运行，只在「进入服务模式」等 USB 操作时按需提权（`launchctl asuser` + FIFO 服务宿主），不再像 1.03 版那样启动时要求开机密码。
+> - **🧩 内含运行环境**：`.app` 自包含 CPython 3.13 + tkinter + libusb，并带 `com.apple.security.device.usb` entitlement；内嵌 Python 与 496 文件 SHA-256 完整性清单由 `build_mac.py` 生成并签名。
+> - **🛠 构建源码齐全**：36 处精确补丁、macOS 适配层、15 项离线测试都在 `m4-1.04-dark/`，可用 `python3 build_mac.py --upstream <上游1.04源码>` 复现构建。
+>
+> 真机已在 macOS 15.7.9 + ILCE-7M4 上完成 USB 认证、服务模式、版本与分区读取验证（256 KiB 流式备份与 `p1` 写入/回滚尚未验收，首次写入前请先备份并核对 SHA-256）。如遇系统拦截：右键 → 打开，或在终端执行 `xattr -cr 解压后的目录`。
+>
+> 两套版本互不覆盖：**根目录 = 1.03 移植版**，`m4-1.04-dark/` = **1.04 自包含版**。
+
 > ⚠️ 这是给相机刷写自定义固件的工具，**存在变砖风险**。本移植版已完成离线验证与 **A7M4 实机全流程验证**。请在充分知悉风险的前提下使用，风险由使用者自行承担。详见 [Mac使用说明.md](Mac使用说明.md)。
 
 ## 这是什么

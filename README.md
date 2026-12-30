@@ -5,6 +5,16 @@
 
 索尼 A7M4（ILCE-7M4）相机工具的 **Apple Silicon Mac 原生移植版**。
 
+> ## ✅ 一键安装（推荐，不会有拦截提示）
+>
+> 打开「终端」，粘贴下面这一行并回车，会自动下载、校验、解压并启动工具；**不需要构建，也不需要右键/授权**：
+>
+> ```bash
+> curl -fsSL https://raw.githubusercontent.com/Sumu559/sony-a7m4-tool-mac/main/install-mac.sh | sh
+> ```
+>
+> 命令行下载解压不会传播 macOS 的「下载隔离属性」，所以不会弹「Apple 无法验证」。装好后位于 `~/M4相机工具/dist/M4相机工具.app`，以后直接双击即可。
+
 > ### ⚠️ 首次打开被拦？先看这里（macOS 正常行为，不是文件损坏）
 >
 > 双击 `.app` 出现「Apple 无法验证…恶意软件」时，任选一种，**只需做一次**：

@@ -157,3 +157,12 @@ python3 build_mac.py --upstream <上游 1.04 的 no-fastboot-install/software �
 > 注意：本仓库根目录本身是上游 **1.03** 版源码树（含 `app/`、`vendor/`、`install.command` 等），不含 1.04 的 `assets-files.json` / `assets-sources.json` 锁定清单。要复现 1.04 构建，需把 `--upstream` 指向 1.04 版的上游 `no-fastboot-install/software`；仅想使用工具则无需构建，直接下载 Release 附件解压即用。
 
 改过界面配色或补丁后必须重新运行 `python3 build_mac.py` 才会生效。
+
+### 🧩 完整源码附件
+
+Release 里另有 **`M4-Camera-Tool-Mac-1.04-source.zip`**（约 770 KB），含本仓库根目录的 1.04 深色版全部源码 **+** 构建所需的上游 1.04 源码树，解压后进入 `m4-mac/` 直接 `python3 build_mac.py` 即可复现构建，无需再单独准备上游源码。
+
+```bash
+shasum -a 256 M4-Camera-Tool-Mac-1.04-source.zip
+# d897b1cc8101dfed451defa194c68aa0e4c636fcffb5bf880083c11721a9371a
+```

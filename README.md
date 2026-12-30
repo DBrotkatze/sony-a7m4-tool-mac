@@ -5,6 +5,16 @@
 
 索尼 A7M4（ILCE-7M4）相机工具的 **Apple Silicon Mac 原生移植版**。
 
+> ### ⚠️ 首次打开被拦？先看这里（macOS 正常行为，不是文件损坏）
+>
+> 双击 `.app` 出现「Apple 无法验证…恶意软件」时，任选一种，**只需做一次**：
+> 1. **右键** `dist/M4相机工具.app` → **打开** → 点 **「仍要打开」**；
+> 2. 终端执行 `xattr -cr <解压目录>`，再双击 `dist/M4相机工具.command`；
+> 3. 双击包内 **`首次运行-解除拦截.command`** 自动清除隔离属性并启动。
+>
+> 原因：本工具为 ad-hoc 签名、没有付费 Apple Developer ID 公证，浏览器下载会给文件打上隔离属性。清掉后 `codesign -v` 仍为 `valid on disk`、`--check` 仍为 `integrity: true`。
+
+
 > ## 📥 直接下载（无需 git / 无需编译）
 >
 > 到 [Releases 页面](https://github.com/Sumu559/sony-a7m4-tool-mac/releases/latest) 下载
@@ -20,7 +30,7 @@
 >
 > 与上面的 1.03 移植版并列，仓库里新增了一套**完全独立**的 1.04 自包含版，全部内容在 [`m4-1.04-dark/`](m4-1.04-dark/)：
 >
-> - **🔐 校验下载完整性**：下载慢或中断会得到损坏的 zip。执行 `shasum -a 256 M4-Camera-Tool-Mac-1.04-dark.zip`，应为 `6aea14165a40fe691310211b337b3fb554a159ed50c759161daeb3c3a4190694`；不一致请重新下载。解压后 `dist/` 应有 1521 个文件，`codesign -v dist/M4相机工具.app` 应返回 `valid on disk`。
+> - **🔐 校验下载完整性**：下载慢或中断会得到损坏的 zip。执行 `shasum -a 256 M4-Camera-Tool-Mac-1.04-dark.zip`，应为 `11938f2459a9a63e59b34758ccf05152a77b4486e09bea1ec84897401b8d5a89`；不一致请重新下载。解压后 `dist/` 应有 1521 个文件，`codesign -v dist/M4相机工具.app` 应返回 `valid on disk`。
 > - **📦 直接下载**：[M4-Camera-Tool-Mac-1.04-dark.zip](https://github.com/Sumu559/sony-a7m4-tool-mac/releases/download/v1.04-mac-dark/M4-Camera-Tool-Mac-1.04-dark.zip)（约 19 MB，已内含完整源码，[Releases 页面](https://github.com/Sumu559/sony-a7m4-tool-mac/releases/tag/v1.04-mac-dark)也可下载）。解压后双击 `dist/M4相机工具.command`（或 `M4相机工具.app`）即可，**不用装 Python、不用编译、不用运行 install.command**。
 > - **🎨 界面**：深蓝灰 + 琥珀金深色主题（深蓝黑底 `#14171e`、金黄强调 `#fbbf2b`、暗金主按钮 `#c18300`），详见 [`m4-1.04-dark/README.md`](m4-1.04-dark/README.md) 的「界面主题」。
 > - **🔑 免 sudo 启动**：GUI 以普通用户运行，只在「进入服务模式」等 USB 操作时按需提权（`launchctl asuser` + FIFO 服务宿主），不再像 1.03 版那样启动时要求开机密码。

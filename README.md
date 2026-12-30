@@ -130,3 +130,30 @@ Mac使用说明.md        Mac 版完整使用说明
 ## 免责声明
 
 本工具仅供学习研究和个人合法设备使用。刷写自定义固件可能违反厂商保修条款、导致设备损坏或变砖。作者及贡献者不对任何直接或间接损失负责。使用者需自行确认操作的合法性与风险。
+
+---
+
+## 🧩 1.04 深色版完整源码（本仓库根目录）
+
+之前只发布了打包产物 `dist/` 对应的 zip，源码散落在 `m4-1.04-dark/` 子目录里。现已把 **macOS 1.04 深色主题版的全部源码与脚本补传到仓库根目录**，clone 本仓库即可看到：
+
+| 文件 | 作用 |
+|---|---|
+| `build_mac.py` | 一键构建脚本：校验锁定资产、装 macOS wheel、应用 36 处精确补丁、打包自包含 `.app` 并签名 |
+| `mac/*.py` | macOS 适配层（IOKit 枚举、特权 FIFO、pyusb 驱动、36 处补丁、深色主题等，11 个文件） |
+| `tests/test_offline_mac.py` | 15 项离线自检测试 |
+| `BUILD.md` | 移植与构建说明（目录结构、构建步骤、真机验证状态） |
+| `使用说明-1.04.md` | 1.04 深色版用户手册 |
+| `build-report.json` | 构建报告：版本、补丁数、SHA-256 清单文件数、`--check` 结果 |
+
+`m4-1.04-dark/` 子目录仍保留 1.04 的独立源码副本与 zip，Release 附件 `M4-Camera-Tool-Mac-1.04-dark.zip` 也已修复为干净签名版本，**直接下载使用请走 [Releases 页面](https://github.com/Sumu559/sony-a7m4-tool-mac/releases/latest)**。
+
+### 自行构建
+
+```bash
+python3 build_mac.py --upstream <上游 1.04 的 no-fastboot-install/software 目录>
+```
+
+> 注意：本仓库根目录本身是上游 **1.03** 版源码树（含 `app/`、`vendor/`、`install.command` 等），不含 1.04 的 `assets-files.json` / `assets-sources.json` 锁定清单。要复现 1.04 构建，需把 `--upstream` 指向 1.04 版的上游 `no-fastboot-install/software`；仅想使用工具则无需构建，直接下载 Release 附件解压即用。
+
+改过界面配色或补丁后必须重新运行 `python3 build_mac.py` 才会生效。

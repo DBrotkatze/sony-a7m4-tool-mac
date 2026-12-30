@@ -20,6 +20,7 @@
 >
 > 与上面的 1.03 移植版并列，仓库里新增了一套**完全独立**的 1.04 自包含版，全部内容在 [`m4-1.04-dark/`](m4-1.04-dark/)：
 >
+> - **🔐 校验下载完整性**：下载慢或中断会得到损坏的 zip。执行 `shasum -a 256 M4-Camera-Tool-Mac-1.04-dark.zip`，应为 `4127f59635d67c0d0d4761c7e286a998f35a9fa682ddb6078fda3464f0667391`；不一致请重新下载。解压后 `dist/` 应有 1521 个文件，`codesign -v dist/M4相机工具.app` 应返回 `valid on disk`。
 > - **📦 直接下载**：[M4-Camera-Tool-Mac-1.04-dark.zip](https://github.com/Sumu559/sony-a7m4-tool-mac/releases/download/v1.04-mac-dark/M4-Camera-Tool-Mac-1.04-dark.zip)（约 19 MB，[Releases 页面](https://github.com/Sumu559/sony-a7m4-tool-mac/releases/tag/v1.04-mac-dark)也可下载）。解压后双击 `dist/M4相机工具.command`（或 `M4相机工具.app`）即可，**不用装 Python、不用编译、不用运行 install.command**。
 > - **🎨 界面**：深蓝灰 + 琥珀金深色主题（深蓝黑底 `#14171e`、金黄强调 `#fbbf2b`、暗金主按钮 `#c18300`），详见 [`m4-1.04-dark/README.md`](m4-1.04-dark/README.md) 的「界面主题」。
 > - **🔑 免 sudo 启动**：GUI 以普通用户运行，只在「进入服务模式」等 USB 操作时按需提权（`launchctl asuser` + FIFO 服务宿主），不再像 1.03 版那样启动时要求开机密码。

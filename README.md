@@ -20,8 +20,8 @@
 >
 > 与上面的 1.03 移植版并列，仓库里新增了一套**完全独立**的 1.04 自包含版，全部内容在 [`m4-1.04-dark/`](m4-1.04-dark/)：
 >
-> - **🔐 校验下载完整性**：下载慢或中断会得到损坏的 zip。执行 `shasum -a 256 M4-Camera-Tool-Mac-1.04-dark.zip`，应为 `4127f59635d67c0d0d4761c7e286a998f35a9fa682ddb6078fda3464f0667391`；不一致请重新下载。解压后 `dist/` 应有 1521 个文件，`codesign -v dist/M4相机工具.app` 应返回 `valid on disk`。
-> - **📦 直接下载**：[M4-Camera-Tool-Mac-1.04-dark.zip](https://github.com/Sumu559/sony-a7m4-tool-mac/releases/download/v1.04-mac-dark/M4-Camera-Tool-Mac-1.04-dark.zip)（约 19 MB，[Releases 页面](https://github.com/Sumu559/sony-a7m4-tool-mac/releases/tag/v1.04-mac-dark)也可下载）。解压后双击 `dist/M4相机工具.command`（或 `M4相机工具.app`）即可，**不用装 Python、不用编译、不用运行 install.command**。
+> - **🔐 校验下载完整性**：下载慢或中断会得到损坏的 zip。执行 `shasum -a 256 M4-Camera-Tool-Mac-1.04-dark.zip`，应为 `6aea14165a40fe691310211b337b3fb554a159ed50c759161daeb3c3a4190694`；不一致请重新下载。解压后 `dist/` 应有 1521 个文件，`codesign -v dist/M4相机工具.app` 应返回 `valid on disk`。
+> - **📦 直接下载**：[M4-Camera-Tool-Mac-1.04-dark.zip](https://github.com/Sumu559/sony-a7m4-tool-mac/releases/download/v1.04-mac-dark/M4-Camera-Tool-Mac-1.04-dark.zip)（约 19 MB，已内含完整源码，[Releases 页面](https://github.com/Sumu559/sony-a7m4-tool-mac/releases/tag/v1.04-mac-dark)也可下载）。解压后双击 `dist/M4相机工具.command`（或 `M4相机工具.app`）即可，**不用装 Python、不用编译、不用运行 install.command**。
 > - **🎨 界面**：深蓝灰 + 琥珀金深色主题（深蓝黑底 `#14171e`、金黄强调 `#fbbf2b`、暗金主按钮 `#c18300`），详见 [`m4-1.04-dark/README.md`](m4-1.04-dark/README.md) 的「界面主题」。
 > - **🔑 免 sudo 启动**：GUI 以普通用户运行，只在「进入服务模式」等 USB 操作时按需提权（`launchctl asuser` + FIFO 服务宿主），不再像 1.03 版那样启动时要求开机密码。
 > - **🧩 内含运行环境**：`.app` 自包含 CPython 3.13 + tkinter + libusb，并带 `com.apple.security.device.usb` entitlement；内嵌 Python 与 496 文件 SHA-256 完整性清单由 `build_mac.py` 生成并签名。
@@ -158,11 +158,12 @@ python3 build_mac.py --upstream <上游 1.04 的 no-fastboot-install/software �
 
 改过界面配色或补丁后必须重新运行 `python3 build_mac.py` 才会生效。
 
-### 🧩 完整源码附件
+### 📚 单一附件，已内含完整源码
 
-Release 里另有 **`M4-Camera-Tool-Mac-1.04-source.zip`**（约 770 KB），含本仓库根目录的 1.04 深色版全部源码 **+** 构建所需的上游 1.04 源码树，解压后进入 `m4-mac/` 直接 `python3 build_mac.py` 即可复现构建，无需再单独准备上游源码。
+Release 只有一个附件 `M4-Camera-Tool-Mac-1.04-dark.zip`。**解压即可使用，无需自己构建**；包内同时附带完整源码供查看修改：
 
-```bash
-shasum -a 256 M4-Camera-Tool-Mac-1.04-source.zip
-# d897b1cc8101dfed451defa194c68aa0e4c636fcffb5bf880083c11721a9371a
-```
+- `m4-mac/`：构建脚本、mac 适配层、离线测试、说明
+- `upstream/no-fastboot-install/software/`：上游 1.04 源码
+- `README-完整包.md`：目录说明
+
+想自行构建时 `cd m4-mac && python3 build_mac.py`（需 Python 3.12+ 含 tkinter），默认上游路径已指向包内 `upstream/...`。
